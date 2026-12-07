@@ -1,6 +1,15 @@
-# AgentScope 2.0 Agent Service
+# Nexora
 
-基于 AgentScope 2.0.11 的多 agent FastAPI 后端 + React 前端。
+基于 AgentScope 2.0 的可视化智能体工作台：FastAPI 后端 + React 前端，支持多智能体编排、
+技能与 MCP 管理、评测与版本快照，并对外提供 OpenAI 兼容接口与 A2A 接入。
+
+## 功能
+
+- 智能体会话与多智能体编排
+- 技能中心、MCP 与自定义资源管理
+- 数据集评测、提示词 / 技能进化实验
+- API Key、预算、审计、成员与访问控制
+- OpenAI 兼容 `/v1` 与 A2A 0.3 对外接入
 
 ## 结构
 
@@ -130,3 +139,7 @@ pnpm dev
 可登录的管理员账号，默认读取 `STUDIO_TEST_USER` / `STUDIO_TEST_PASSWORD`
 （缺省 `111` / `123456`），服务不可达时自动跳过。后端解释器默认用
 `/home/suhm/anaconda3/envs/agentscope/bin/python`，可用 `STUDIO_PYTHON` 覆盖。
+
+## License
+
+[MIT](LICENSE)
