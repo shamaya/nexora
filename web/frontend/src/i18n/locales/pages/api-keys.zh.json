@@ -1,0 +1,56 @@
+{
+	"apiKeysPage": {
+		"title": "对外服务密钥",
+		"subtitle": "创建 OpenAI 兼容接口的访问密钥，供外部应用调用智能体。",
+		"newKey": "新建密钥",
+		"refresh": "刷新",
+		"cancel": "取消",
+		"loading": "加载中…",
+		"loadError": "加载密钥失败：{{message}}",
+		"never": "从未使用",
+		"revoke": "撤销",
+		"emptyTitle": "还没有密钥",
+		"emptyDescription": "新建一个密钥，即可通过 OpenAI 兼容接口调用智能体。",
+		"table": {
+			"name": "名称",
+			"prefix": "前缀",
+			"createdAt": "创建时间",
+			"lastUsed": "最后使用",
+			"status": "状态",
+			"actions": "操作"
+		},
+		"status": {
+			"active": "有效",
+			"revoked": "已撤销"
+		},
+		"createDialog": {
+			"title": "新建 API Key",
+			"description": "给密钥起一个便于识别的名称，创建后完整密钥只显示一次。",
+			"nameLabel": "名称",
+			"namePlaceholder": "例如：生产环境",
+			"create": "创建",
+			"creating": "创建中…"
+		},
+		"secretDialog": {
+			"title": "密钥已创建",
+			"description": "请立即复制并妥善保存，关闭后无法再次查看。",
+			"onlyOnce": "只显示一次",
+			"copy": "复制",
+			"copied": "已复制到剪贴板",
+			"done": "完成"
+		},
+		"revokeDialog": {
+			"title": "撤销密钥",
+			"description": "撤销后使用该密钥的调用会立即失败，且不可恢复。确定撤销「{{name}}」吗？",
+			"confirm": "撤销",
+			"revoking": "撤销中…"
+		},
+		"usage": {
+			"title": "如何调用",
+			"description": "平台提供 OpenAI 兼容接口，Authorization 使用刚创建的密钥。",
+			"curl": "curl",
+			"python": "Python（openai SDK）",
+			"modelNote": "model 就是智能体 ID（agent_id），可在智能体详情页找到。"
+		}
+	}
+}

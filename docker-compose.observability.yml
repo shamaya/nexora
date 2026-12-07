@@ -1,0 +1,60 @@
+# 可观测性基础设施（可选 profile）：Prometheus + Grafana
+#
+# 用 compose profile 形式挂载，不影响主 compose up。启动：
+#   docker compose -f docker-compose.yml -f docker-compose.observability.yml up -d --build
+#   打开：
+#     Nexora 前端      http://localhost
+#     Prometheus       http://localhost:9090
+#     Grafana          http://localhost:3000  (admin / admin)
+#
+# observability 的服务通过 external network 加入主 compose 网络（名为
+# agentscope-studio_default），这样 Prometheus 能直接抓 backend:8000。
+# 单独跑这个 profile 时（没有主 compose），backend target 会不可达，属
+# 预期行为。
+
+name: agentscope-studio
+
+services:
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    container_name: studio-prometheus
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.retention.time=30d"
+      - "--web.enable-lifecycle"   # PUT /-/reload 热更新
+    networks:
+      - default
+
+  grafana:
+    image: grafana/grafana-oss:11.3.0
+    container_name: studio-grafana
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./grafana/datasources:/etc/grafana/provisioning/datasources:ro
+    depends_on:
+      - prometheus
+    networks:
+      - default
+
+networks:
+  default:
+    external: true
+    name: agentscope-studio_default
+
+volumes:
+  prometheus-data:
+  grafana-data:

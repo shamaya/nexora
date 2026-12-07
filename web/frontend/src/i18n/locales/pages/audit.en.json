@@ -1,0 +1,24 @@
+{
+	"auditPage": {
+		"title": "Audit log",
+		"subtitle": "Platform API calls, showing the most recent 200 entries.",
+		"refresh": "Refresh",
+		"exportCsv": "Export CSV",
+		"exportSuccess": "Audit log exported",
+		"exportFailed": "Export failed: {{message}}",
+		"loading": "Loading…",
+		"loadError": "Failed to load the audit log: {{message}}",
+		"allMethods": "All methods",
+		"searchPlaceholder": "Search by path",
+		"count": "{{count}} entries",
+		"emptyTitle": "No matching entries",
+		"emptyDescription": "Adjust the filters and try again.",
+		"table": {
+			"time": "Time",
+			"user": "User",
+			"method": "Method",
+			"path": "Path",
+			"status": "Status"
+		}
+	}
+}

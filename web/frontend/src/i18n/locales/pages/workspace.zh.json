@@ -1,0 +1,33 @@
+{
+	"workspacePage": {
+		"title": "工作区文件",
+		"subtitle": "浏览智能体在会话工作区中产出的文件，并在线预览文本与图片",
+		"selectAgent": "选择智能体",
+		"selectSession": "选择会话",
+		"refresh": "刷新",
+		"up": "返回上级",
+		"download": "下载",
+		"root": "工作区",
+		"loading": "正在加载…",
+		"retry": "重试",
+		"noAgents": "还没有智能体",
+		"noAgentsHint": "先在对话里创建一个智能体，再回来查看文件。",
+		"noSessions": "该智能体还没有会话",
+		"noSessionsHint": "会话创建后，智能体产出的文件会显示在这里。",
+		"emptyTitle": "智能体还没有产出文件",
+		"emptyDescription": "在对话中让智能体创建文件后，这里会显示工作区内容。",
+		"emptyDir": "这个文件夹是空的",
+		"emptyDirHint": "返回上级目录，或刷新后查看最新内容。",
+		"preview": "预览",
+		"selectFile": "选择一个文件查看预览",
+		"selectFileHint": "点击左侧文件列表中的文件。",
+		"previewLoading": "正在加载文件…",
+		"previewFailed": "文件加载失败",
+		"dirFailed": "目录加载失败",
+		"previewTooLarge": "文件超过 200KB，仅显示前 200KB 的内容。",
+		"previewBinary": "该文件类型无法在线预览",
+		"downloadHint": "下载文件以查看完整内容。",
+		"updatedAt": "{{time}} 更新",
+		"downloadFailed": "下载失败：{{message}}"
+	}
+}

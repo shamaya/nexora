@@ -1,0 +1,56 @@
+{
+	"apiKeysPage": {
+		"title": "API Keys",
+		"subtitle": "Create access keys for the OpenAI-compatible API so external apps can call your agents.",
+		"newKey": "New key",
+		"refresh": "Refresh",
+		"cancel": "Cancel",
+		"loading": "Loading…",
+		"loadError": "Failed to load keys: {{message}}",
+		"never": "Never used",
+		"revoke": "Revoke",
+		"emptyTitle": "No API keys yet",
+		"emptyDescription": "Create a key to call your agents through the OpenAI-compatible API.",
+		"table": {
+			"name": "Name",
+			"prefix": "Prefix",
+			"createdAt": "Created",
+			"lastUsed": "Last used",
+			"status": "Status",
+			"actions": "Actions"
+		},
+		"status": {
+			"active": "Active",
+			"revoked": "Revoked"
+		},
+		"createDialog": {
+			"title": "New API key",
+			"description": "Give the key a recognizable name. The full secret is shown only once after creation.",
+			"nameLabel": "Name",
+			"namePlaceholder": "e.g. Production",
+			"create": "Create",
+			"creating": "Creating…"
+		},
+		"secretDialog": {
+			"title": "Key created",
+			"description": "Copy and store it now — you will not be able to see it again after closing.",
+			"onlyOnce": "Shown only once",
+			"copy": "Copy",
+			"copied": "Copied to clipboard",
+			"done": "Done"
+		},
+		"revokeDialog": {
+			"title": "Revoke key",
+			"description": "Calls made with this key will fail immediately and the key cannot be restored. Revoke \"{{name}}\"?",
+			"confirm": "Revoke",
+			"revoking": "Revoking…"
+		},
+		"usage": {
+			"title": "How to call",
+			"description": "The platform exposes an OpenAI-compatible API. Use a key created above as the Bearer token.",
+			"curl": "curl",
+			"python": "Python (openai SDK)",
+			"modelNote": "model is the agent ID (agent_id), shown on the agent detail page."
+		}
+	}
+}

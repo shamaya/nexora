@@ -1,0 +1,27 @@
+{
+	"customResources": {
+		"createMCP": "自定义 MCP",
+		"editMCP": "编辑自定义 MCP",
+		"mcpDescription": "保存到你的资源库，所有智能体都可以直接选用。",
+		"createSkill": "自定义 Skill",
+		"editSkill": "编辑自定义 Skill",
+		"skillDescription": "编写 SKILL.md 或上传技能文件夹，保存后可在智能体中直接添加。",
+		"customBadge": "自定义",
+		"name": "名称",
+		"skillDesc": "描述",
+		"skillContent": "SKILL.md",
+		"skillContentHint": "支持直接粘贴完整 SKILL.md；缺少 frontmatter 时会自动补全。",
+		"textMode": "编写 SKILL.md",
+		"uploadMode": "上传文件夹 / ZIP",
+		"pickFolder": "选择文件夹",
+		"pickZip": "选择 ZIP",
+		"pickFolderHint": "文件夹中需要包含 SKILL.md",
+		"fileCount": "{{count}} 个文件",
+		"kindText": "文本",
+		"kindFiles": "文件夹",
+		"nameRequired": "请填写名称",
+		"markdownRequired": "请填写 SKILL.md 内容",
+		"filesRequired": "请选择技能文件夹或 ZIP",
+		"filesEditHint": "文件型技能的名称随目录固定；如需替换内容，请删除后重新上传。"
+	}
+}

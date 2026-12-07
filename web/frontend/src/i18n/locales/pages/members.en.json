@@ -1,0 +1,84 @@
+{
+	"membersPage": {
+		"title": "Members & roles",
+		"subtitle": "Manage who can access the platform and what they are allowed to do.",
+		"refresh": "Refresh",
+		"cancel": "Cancel",
+		"addMember": "Add member",
+		"currentUser": "Current user",
+		"unknown": "Not registered",
+		"loading": "Loading…",
+		"loadError": "Request failed: {{message}}",
+		"emptyTitle": "No members yet",
+		"emptyDescription": "Add a member and assign a role to start collaborating.",
+		"roleGuide": "What each role can do",
+		"delete": "Remove",
+		"table": {
+			"userId": "User ID",
+			"name": "Name",
+			"role": "Role",
+			"account": "Login account",
+			"joinedAt": "Joined",
+			"actions": "Actions"
+		},
+		"account": {
+			"linked": "Enabled",
+			"missing": "Not set up",
+			"create": "Set up account",
+			"reset": "Reset password",
+			"createTitle": "Set up a login account for \"{{username}}\"",
+			"resetTitle": "Reset the login password for \"{{username}}\"",
+			"description": "The password must be at least 6 characters. Once set up, this member can sign in with it.",
+			"save": "Save"
+		},
+		"roles": {
+			"owner": "Owner",
+			"admin": "Admin",
+			"developer": "Developer",
+			"viewer": "Viewer"
+		},
+		"roleDescriptions": {
+			"owner": "Full access, including member management and system settings.",
+			"admin": "Can manage members, keys, prices and budgets across the platform.",
+			"developer": "Can create and edit agents, sessions and resources, but not members.",
+			"viewer": "Read-only access to agents, sessions and usage statistics."
+		},
+		"createDialog": {
+			"title": "Add member",
+			"description": "Add the user ID sent in the X-User-ID header.",
+			"userId": "User ID",
+			"userIdPlaceholder": "e.g. zhangsan",
+			"name": "Name",
+			"namePlaceholder": "e.g. Zhang San",
+			"role": "Role",
+			"create": "Add",
+			"creating": "Adding…"
+		},
+		"deleteDialog": {
+			"title": "Remove member",
+			"description": "Remove \"{{name}}\" from the platform?",
+			"confirm": "Remove",
+			"removing": "Removing…"
+		},
+		"accounts": {
+			"title": "Login accounts",
+			"description": "Members need a login account to enter the platform. The first registered user is an admin and can create more accounts here.",
+			"username": "Username",
+			"password": "Password (6+ chars)",
+			"create": "Create account",
+			"empty": "No login accounts yet",
+			"admin": "Admin",
+			"reset": "Reset password",
+			"resetTitle": "Reset the password for \"{{username}}\"",
+			"resetDescription": "The user will need to sign in again with the new password.",
+			"save": "Save",
+			"invalid": "Username is required and the password needs 6+ chars.",
+			"changePassword": "Change my password",
+			"changePasswordDescription": "Update the password of your current account. Other sessions stay signed in.",
+			"currentPassword": "Current password",
+			"newPassword": "New password (6+ chars)",
+			"deleteTitle": "Delete account \"{{username}}\"",
+			"deleteDescription": "The account will no longer be able to sign in. Existing data is kept."
+		}
+	}
+}

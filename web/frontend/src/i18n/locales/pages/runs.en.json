@@ -1,0 +1,39 @@
+{
+	"runsPage": {
+		"title": "Run Trace",
+		"subtitle": "Inspect every step, duration and token spend of the agent, grouped by user turn",
+		"refresh": "Refresh",
+		"loading": "Loading runs…",
+		"loadFailed": "Failed to load: {{message}}",
+		"retry": "Retry",
+		"searchPlaceholder": "Search session, agent or input…",
+		"listEmpty": "No matching runs",
+		"listEmptyHint": "Try another keyword, or ask a new question in chat.",
+		"noRuns": "No runs yet",
+		"noRunsHint": "No agent has produced any conversation yet. Start a chat first.",
+		"noSelection": "Select a run on the left to inspect its full trace",
+		"emptyInput": "(non-text input)",
+		"stepCount": "{{steps}} steps",
+		"tokenCount": "{{tokens}} tokens",
+		"stats": {
+			"runs": "Total runs",
+			"tokens": "Total tokens",
+			"avgSteps": "Avg. steps"
+		},
+		"action": {
+			"tool": "Tool call",
+			"reply": "Reply",
+			"thinking": "Thinking",
+			"result": "Tool result"
+		},
+		"trace": {
+			"userInput": "User input",
+			"stepsTitle": "Steps",
+			"noSteps": "This turn produced no assistant reply",
+			"duration": "Duration",
+			"input": "In",
+			"output": "Out",
+			"cache": "Cache"
+		}
+	}
+}

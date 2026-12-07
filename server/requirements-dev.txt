@@ -1,0 +1,3 @@
+# 开发/门禁依赖（运行依赖仍由 conda 环境 agentscope 提供）
+pytest>=8
+ruff>=0.6

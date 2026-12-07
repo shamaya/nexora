@@ -1,0 +1,84 @@
+{
+	"membersPage": {
+		"title": "成员与角色",
+		"subtitle": "管理可以访问平台的成员及其权限角色。",
+		"refresh": "刷新",
+		"cancel": "取消",
+		"addMember": "添加成员",
+		"currentUser": "当前用户",
+		"unknown": "未登记",
+		"loading": "加载中…",
+		"loadError": "操作失败：{{message}}",
+		"emptyTitle": "还没有成员",
+		"emptyDescription": "添加成员并分配角色，开始团队协作。",
+		"roleGuide": "角色说明",
+		"delete": "移除",
+		"table": {
+			"userId": "用户 ID",
+			"name": "名称",
+			"role": "角色",
+			"account": "登录账号",
+			"joinedAt": "加入时间",
+			"actions": "操作"
+		},
+		"account": {
+			"linked": "已开通",
+			"missing": "未开通",
+			"create": "开通账号",
+			"reset": "重置密码",
+			"createTitle": "为「{{username}}」开通登录账号",
+			"resetTitle": "重置「{{username}}」的登录密码",
+			"description": "密码至少 6 位。开通后该成员即可用此账号登录平台。",
+			"save": "保存"
+		},
+		"roles": {
+			"owner": "所有者",
+			"admin": "管理员",
+			"developer": "开发者",
+			"viewer": "只读成员"
+		},
+		"roleDescriptions": {
+			"owner": "拥有全部权限，包括管理成员与系统设置。",
+			"admin": "可管理成员、密钥、价格与预算等平台配置。",
+			"developer": "可创建和修改智能体、会话与资源，不能管理成员。",
+			"viewer": "只能查看智能体、会话与统计数据，不能修改任何内容。"
+		},
+		"createDialog": {
+			"title": "添加成员",
+			"description": "用请求头 X-User-ID 对应的用户 ID 添加成员。",
+			"userId": "用户 ID",
+			"userIdPlaceholder": "例如：zhangsan",
+			"name": "名称",
+			"namePlaceholder": "例如：张三",
+			"role": "角色",
+			"create": "添加",
+			"creating": "添加中…"
+		},
+		"deleteDialog": {
+			"title": "移除成员",
+			"description": "确定将「{{name}}」移出平台吗？",
+			"confirm": "移除",
+			"removing": "移除中…"
+		},
+		"accounts": {
+			"title": "登录账号",
+			"description": "成员需要登录账号才能进入平台；首次注册的用户是管理员，可在这里创建其他账号。",
+			"username": "用户名",
+			"password": "密码（至少 6 位）",
+			"create": "创建账号",
+			"empty": "暂无登录账号",
+			"admin": "管理员",
+			"reset": "重置密码",
+			"resetTitle": "重置「{{username}}」的密码",
+			"resetDescription": "保存后该用户需用新密码重新登录。",
+			"save": "保存",
+			"invalid": "用户名不能为空，密码至少 6 位。",
+			"changePassword": "修改我的密码",
+			"changePasswordDescription": "修改当前登录账号的密码，其它设备上的登录状态保持不变。",
+			"currentPassword": "当前密码",
+			"newPassword": "新密码（至少 6 位）",
+			"deleteTitle": "删除登录账号「{{username}}」",
+			"deleteDescription": "删除后该账号将无法登录，但已产生的数据会保留。"
+		}
+	}
+}

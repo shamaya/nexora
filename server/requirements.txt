@@ -1,0 +1,23 @@
+# 后端运行依赖（CPU-only 轻量版）
+#
+# agentscope==2.0.11 会自动拉：fastapi, uvicorn, aiobotocore, redis,
+# qdrant-client, sentence-transformers, transformers, scikit-learn,
+# numpy, scipy, Pillow, tokenizers, httpx2, mcp-types, opentelemetry-*
+# 等。requirements.txt 只列「我们自己直接 import 的 + agentscope 漏的」。
+# torch 在 Dockerfile 里单独从 pytorch.org/whl/cpu 装 CPU-only 版本。
+agentscope==2.0.11
+# agentscope 2.0.11 漏在 PyPI requires-dist 里的运行依赖
+redis>=5
+apscheduler>=3.10
+croniter>=1.3
+httpx-sse>=0.4
+httpx-ws>=0.10
+prometheus-client>=0.20
+# 我们自己的代码直接 import 的
+psycopg[binary,pool]>=3.2
+aioboto3>=13
+# 多鉴权：LDAP 绑定登录 + 外部标准 JWT 验签（PyJWT 通常已被传递依赖装上，显式声明）
+ldap3>=2.9
+pyjwt[crypto]>=2.8
+# 知识图谱
+neo4j>=5.26

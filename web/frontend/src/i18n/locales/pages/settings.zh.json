@@ -1,0 +1,156 @@
+{
+	"settingsPage": {
+		"title": "系统设置",
+		"subtitle": "配置模型价格、预算限额，并查看平台信息。",
+		"loading": "加载中…",
+		"loadError": "操作失败：{{message}}",
+		"tabs": {
+			"prices": "模型价格",
+			"budgets": "预算限额",
+			"rateLimit": "API 限流",
+			"auth": "登录与鉴权",
+			"memory": "长期记忆",
+			"about": "关于"
+		},
+		"rateLimit": {
+			"description": "限制外部客户端通过 OpenAI 兼容接口（/v1）调用智能体的频率。阈值保存在服务端，保存后立即生效。",
+			"perMinute": "每分钟请求数",
+			"perMinuteHint": "按 API Key 统计；0 表示不限制。",
+			"maxConcurrency": "最大并发数",
+			"maxConcurrencyHint": "同一 API Key 同时在处理的请求数上限。",
+			"invalid": "请输入有效整数：每分钟请求数需 ≥ 0，最大并发数需 ≥ 1。",
+			"save": "保存设置",
+			"saving": "保存中…",
+			"saved": "已保存"
+		},
+		"auth": {
+				"description": "在这里配置企业单点登录。保存后立即生效，无需重启服务；数据库中的配置优先于环境变量。敏感字段加密存储，保存后只显示「已设置」。",
+				"enable": "启用",
+				"enabled": "已启用",
+				"disabled": "已停用",
+				"save": "保存",
+				"saving": "保存中…",
+				"saved": "已保存",
+				"test": "测试连接",
+				"testHint": "测试使用已保存的配置，修改后请先保存再测试。",
+				"secretSet": "已设置",
+				"secretKeep": "留空表示不修改",
+				"secretEmpty": "尚未设置",
+				"secretClear": "清除已保存的值",
+				"source": {
+					"db": "数据库配置",
+					"env": "环境变量"
+				},
+				"oidc": {
+					"title": "OIDC 单点登录",
+					"description": "标准 OpenID Connect，登录页会出现 SSO 按钮。",
+					"fields": {
+						"issuer": "Issuer",
+						"client_id": "Client ID",
+						"client_secret": "Client Secret",
+						"scopes": "Scopes",
+						"redirect_uri": "回调地址",
+						"frontend_redirect": "登录后跳转"
+					}
+				},
+				"ldap": {
+					"title": "LDAP / AD",
+					"description": "用域账号直接绑定验证，首次登录自动开通本地账号。",
+					"fields": {
+						"url": "服务器地址",
+						"base_dn": "Base DN",
+						"bind_template": "绑定 DN 模板",
+						"bind_password": "绑定密码",
+						"timeout": "超时（秒）"
+					}
+				},
+				"jwt": {
+					"title": "外部标准 JWT",
+					"description": "接受由外部系统签发的 HS256 / RS256 令牌。",
+					"fields": {
+						"jwks_url": "JWKS 地址",
+						"secret": "HS256 Secret",
+						"issuer": "Issuer",
+						"audience": "Audience",
+						"claim": "用户名字段"
+					}
+				}
+			},
+			"memory": {
+			"description": "这里保存的条目会在每次对话前作为提示发给模型，让它跨会话记住你的偏好和背景。只对你自己的账号生效。",
+			"placeholder": "例如：我负责前端，代码偏好 TypeScript + React",
+			"add": "添加记忆",
+			"empty": "还没有记忆条目。",
+			"agentOnly": "仅指定智能体",
+			"allAgents": "全部智能体",
+			"counter": "{{count}} / {{limit}} 条",
+			"edit": "编辑",
+			"save": "保存",
+			"cancel": "取消"
+		},
+		"roles": {
+			"owner": "所有者",
+			"admin": "管理员",
+			"developer": "开发者",
+			"viewer": "只读成员"
+		},
+		"prices": {
+			"description": "每百万 tokens 的美元价格，保存后用于调用统计中的成本估算。",
+			"model": "模型名",
+			"modelPlaceholder": "例如：gpt-4o",
+			"input": "输入 $/M",
+			"output": "输出 $/M",
+			"cacheRead": "缓存读 $/M",
+			"cacheWrite": "缓存写 $/M",
+			"actions": "操作",
+			"addRow": "新增模型",
+			"removeRow": "删除该行",
+			"save": "保存",
+			"saving": "保存中…",
+			"saved": "已保存",
+			"emptyTitle": "还没有模型价格",
+			"emptyDescription": "新增一行模型价格，保存后即可用于成本估算。"
+		},
+		"budgets": {
+			"description": "为全局、单个智能体或用户设置每月美元上限。",
+			"add": "新增预算",
+			"scope": "范围",
+			"target": "对象",
+			"monthly": "每月美元",
+			"usage": "本月已用 / 预算",
+			"exceeded": "已超限",
+			"hint": "预算按自然月统计，包含 UI 聊天与 /v1 调用；成本按「模型价格」计算，请先配置价格。达到预算后，外部 /v1 调用会被拒绝（402）。",
+			"actions": "操作",
+			"edit": "修改",
+			"delete": "删除",
+			"emptyTitle": "还没有预算限额",
+			"emptyDescription": "新增一条预算限额，控制每月调用成本。",
+			"scopes": {
+				"global": "全局",
+				"agent": "智能体",
+				"user": "用户"
+			},
+			"dialogAddTitle": "新增预算",
+			"dialogEditTitle": "修改预算",
+			"dialogDescription": "同一范围与对象已有预算时会直接更新金额。",
+			"scopeLabel": "范围",
+			"targetLabel": "对象",
+			"targetPlaceholderGlobal": "*",
+			"targetPlaceholder": "智能体 ID 或用户 ID",
+			"monthlyLabel": "每月限额（美元）",
+			"save": "保存",
+			"saving": "保存中…",
+			"cancel": "取消",
+			"deleteTitle": "删除预算",
+			"deleteDescription": "确定删除该预算限额吗？删除后不可恢复。"
+		},
+		"about": {
+			"backendUrl": "后端地址",
+			"platformPrefix": "平台扩展接口前缀",
+			"currentUser": "当前用户",
+			"currentRole": "当前角色",
+			"unknown": "未知",
+			"note": "平台扩展接口由后端 agent_platform 提供，挂载在 /platform 下。"
+		}
+	}
+}

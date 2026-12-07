@@ -1,0 +1,39 @@
+{
+	"runsPage": {
+		"title": "运行追踪",
+		"subtitle": "以用户回合为单位，查看智能体的每一步调用、耗时与 token 消耗",
+		"refresh": "刷新",
+		"loading": "正在加载运行记录…",
+		"loadFailed": "加载失败：{{message}}",
+		"retry": "重试",
+		"searchPlaceholder": "搜索会话、智能体或输入内容…",
+		"listEmpty": "没有匹配的运行记录",
+		"listEmptyHint": "换个关键词，或在对话里发起一次新的提问。",
+		"noRuns": "暂无运行记录",
+		"noRunsHint": "还没有任何智能体产生过对话，先去聊一句试试。",
+		"noSelection": "选择左侧的一条运行记录，查看完整调用链路",
+		"emptyInput": "（非文本输入）",
+		"stepCount": "{{steps}} 步",
+		"tokenCount": "{{tokens}} tokens",
+		"stats": {
+			"runs": "Run 总数",
+			"tokens": "总 Token",
+			"avgSteps": "平均步骤数"
+		},
+		"action": {
+			"tool": "调用工具",
+			"reply": "生成回复",
+			"thinking": "思考",
+			"result": "工具结果"
+		},
+		"trace": {
+			"userInput": "用户输入",
+			"stepsTitle": "执行步骤",
+			"noSteps": "该回合没有产生助手回复",
+			"duration": "耗时",
+			"input": "输入",
+			"output": "输出",
+			"cache": "缓存"
+		}
+	}
+}

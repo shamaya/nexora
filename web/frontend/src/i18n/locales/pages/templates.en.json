@@ -1,0 +1,41 @@
+{
+	"templatesPage": {
+		"title": "Template marketplace",
+		"subtitle": "Turn common configurations into reusable templates",
+		"total": "{{value}} templates",
+		"create": "New template",
+		"loading": "Loading…",
+		"tabs": {
+			"all": "All",
+			"agent": "Agents",
+			"mcp": "MCP",
+			"skill": "Skills",
+			"team": "Teams"
+		},
+		"empty": "No templates yet",
+		"emptyDescription": "Save an agent as a template, or create one manually.",
+		"noMatch": "No templates in this category",
+		"noMatchDescription": "Pick another category, or create a template.",
+		"use": "Use",
+		"remove": "Delete",
+		"createdAt": "Created {{time}}",
+		"confirmRemove": "Delete template \"{{name}}\"?",
+		"removed": "Template deleted",
+		"copied": "Template payload copied to clipboard",
+		"created": "Agent created from template",
+		"createDialog": {
+			"title": "New template",
+			"name": "Name",
+			"namePlaceholder": "e.g. Code review assistant",
+			"kind": "Kind",
+			"description": "Description",
+			"descriptionPlaceholder": "One line explaining what this template is for",
+			"payload": "Payload (JSON)",
+			"payloadPlaceholder": "{ \"system_prompt\": \"You are a code review assistant\" }",
+			"invalidJson": "Payload must be a valid JSON object",
+			"submit": "Create",
+			"submitting": "Creating…",
+			"cancel": "Cancel"
+		}
+	}
+}

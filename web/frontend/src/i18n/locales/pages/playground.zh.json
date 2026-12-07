@@ -1,0 +1,75 @@
+{
+	"playgroundPage": {
+		"title": "调试台",
+		"subtitle": "在独立会话中试跑提示词，并查看每一步",
+		"notFound": "找不到该智能体",
+		"notFoundDescription": "它可能已被删除，或你没有访问权限。",
+		"backToAgents": "返回智能体列表",
+		"config": {
+			"title": "配置摘要",
+			"name": "名称",
+			"model": "模型",
+			"modelUnknown": "未配置",
+			"systemPrompt": "系统提示词",
+			"promptEmpty": "（空）",
+			"resources": "绑定资源"
+		},
+		"newSession": "新建会话",
+		"creating": "创建中…",
+		"noModel": "没有可用模型：请先在「凭据」里配置模型，或让该智能体先有一个已选模型的会话。",
+		"session": {
+			"title": "会话",
+			"none": "还没有会话",
+			"noneDescription": "点击左侧「新建会话」开始调试。",
+			"emptyThread": "发送一条消息开始对话。"
+		},
+		"inputPlaceholder": "输入消息，Enter 发送，Shift+Enter 换行",
+		"send": "发送",
+		"sending": "生成中…",
+		"timeout": "2 分钟没有新进展，已暂停自动刷新（任务可能仍在后台运行）",
+		"stopped": "运行已结束，但没有返回最终回复（可能被中断或超出迭代上限）。",
+		"resume": "继续等待",
+		"status": {
+			"running": "运行中",
+			"idle": "空闲",
+			"awaiting_permission": "等待授权",
+			"awaiting_external_result": "等待外部结果"
+		},
+		"permission": {
+			"title": "权限模式",
+			"ask": "每次询问（默认）",
+			"acceptEdits": "自动接受文件修改",
+			"bypass": "全部自动允许",
+			"hint": "调研类长任务反复调用工具，每次都要点确认；需要连续跑时可选「全部自动允许」。"
+		},
+		"toolState": {
+			"asking": "待确认",
+			"running": "执行中",
+			"success": "已完成",
+			"error": "失败",
+			"cancelled": "已取消"
+		},
+		"history": {
+			"title": "历史会话"
+		},
+		"callFailed": "模型调用失败，请检查凭据或稍后重试。",
+		"you": "你",
+		"assistant": "智能体",
+		"stats": {
+			"calls": "调用 {{value}} 次",
+			"tokens": "输入 {{input}} · 输出 {{output}}",
+			"session": "本次会话"
+		},
+		"steps": {
+			"title": "步骤流",
+			"empty": "尚无步骤",
+			"running": "生成中",
+			"step": "#{{value}}",
+			"tool": "工具 · {{name}}",
+			"reply": "生成回复",
+			"thinking": "思考",
+			"input": "入 {{value}}",
+			"output": "出 {{value}}"
+		}
+	}
+}

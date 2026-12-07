@@ -1,0 +1,75 @@
+{
+	"playgroundPage": {
+		"title": "Playground",
+		"subtitle": "Try prompts in a throwaway session and inspect every step",
+		"notFound": "Agent not found",
+		"notFoundDescription": "It may have been deleted, or you do not have access.",
+		"backToAgents": "Back to agents",
+		"config": {
+			"title": "Configuration",
+			"name": "Name",
+			"model": "Model",
+			"modelUnknown": "Not configured",
+			"systemPrompt": "System prompt",
+			"promptEmpty": "(empty)",
+			"resources": "Bind resources"
+		},
+		"newSession": "New session",
+		"creating": "Creating…",
+		"noModel": "No model available: configure a credential first, or give this agent a session with a model selected.",
+		"session": {
+			"title": "Session",
+			"none": "No session yet",
+			"noneDescription": "Click \"New session\" on the left to start debugging.",
+			"emptyThread": "Send a message to start the conversation."
+		},
+		"inputPlaceholder": "Type a message, Enter to send, Shift+Enter for a new line",
+		"send": "Send",
+		"sending": "Generating…",
+		"timeout": "No progress for 2 minutes; auto-refresh paused (the run may still be going)",
+		"stopped": "The run ended without a final reply (interrupted or hit the iteration limit).",
+		"resume": "Keep waiting",
+		"status": {
+			"running": "Running",
+			"idle": "Idle",
+			"awaiting_permission": "Awaiting approval",
+			"awaiting_external_result": "Awaiting external result"
+		},
+		"permission": {
+			"title": "Permission mode",
+			"ask": "Ask every time (default)",
+			"acceptEdits": "Auto-accept file edits",
+			"bypass": "Allow everything",
+			"hint": "Long research runs call tools repeatedly and need a confirmation each time; pick \"Allow everything\" to let them run."
+		},
+		"toolState": {
+			"asking": "Needs approval",
+			"running": "Running",
+			"success": "Done",
+			"error": "Failed",
+			"cancelled": "Cancelled"
+		},
+		"history": {
+			"title": "History"
+		},
+		"callFailed": "The model call failed; check the credential or retry later.",
+		"you": "You",
+		"assistant": "Assistant",
+		"stats": {
+			"calls": "{{value}} calls",
+			"tokens": "In {{input}} · Out {{output}}",
+			"session": "This session"
+		},
+		"steps": {
+			"title": "Steps",
+			"empty": "No steps yet",
+			"running": "Generating",
+			"step": "#{{value}}",
+			"tool": "Tool · {{name}}",
+			"reply": "Reply",
+			"thinking": "Thinking",
+			"input": "in {{value}}",
+			"output": "out {{value}}"
+		}
+	}
+}

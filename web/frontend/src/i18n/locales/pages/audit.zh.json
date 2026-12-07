@@ -1,0 +1,24 @@
+{
+	"auditPage": {
+		"title": "审计日志",
+		"subtitle": "平台接口调用记录，默认展示最近 200 条。",
+		"refresh": "刷新",
+		"exportCsv": "导出 CSV",
+		"exportSuccess": "审计日志已导出",
+		"exportFailed": "导出失败：{{message}}",
+		"loading": "加载中…",
+		"loadError": "加载审计日志失败：{{message}}",
+		"allMethods": "全部方法",
+		"searchPlaceholder": "按路径关键字搜索",
+		"count": "共 {{count}} 条",
+		"emptyTitle": "没有匹配的记录",
+		"emptyDescription": "调整筛选条件后再试。",
+		"table": {
+			"time": "时间",
+			"user": "用户",
+			"method": "方法",
+			"path": "路径",
+			"status": "状态码"
+		}
+	}
+}

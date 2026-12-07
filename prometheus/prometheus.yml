@@ -1,0 +1,21 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  # ── AgentScope Studio 后端 ──────────────────────────────────────────────
+  # 主 compose 里 backend 服务名就是 backend；observability profile 通过
+  # external network 加入 agentscope-studio_default 即可访问。
+  - job_name: "studio-backend"
+    static_configs:
+      - targets: ["backend:8000"]
+        labels:
+          service: "agent-platform"
+          env: "local"
+    metrics_path: "/metrics"
+    # Prometheus 自己带的 scrape_timeout 默认 10s，足够了。
+
+  # ── Prometheus 自监控 ──────────────────────────────────────────────────
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]

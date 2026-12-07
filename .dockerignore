@@ -1,0 +1,68 @@
+# Docker 构建上下文忽略清单（根目录 .dockerignore，供 backend/frontend build 共用）
+# ── 版本控制 ──
+.git
+.gitignore
+.github
+.trae
+
+# ── 日志 / 临时 ──
+*.log
+backend.log
+frontend-win.log
+frontend-win.err
+frontend.log
+server/.pytest_cache
+server/.ruff_cache
+server/__pycache__
+server/**/__pycache__
+server/**/*.pyc
+server/**/*.pyo
+server/tests
+server/pyproject.toml       # 只在本地开发用，Dockerfile 用 requirements.txt
+server/requirements-dev.txt # 单测依赖不进运行镜像
+
+# ── 数据 ──
+data/
+workspaces/
+*.db
+*.sqlite
+*.sqlite3
+minio.tar
+postgres.tar
+server/scripts/migrate_sqlite_to_pg.py
+
+# ── 前端 node_modules / lock 构建产物 ──
+web/node_modules
+web/**/node_modules
+web/**/dist
+web/frontend/dist
+.pnpm-store
+
+# ── 环境 / 凭证 ──
+.env
+.env.local
+.env.*.local
+data/auth_secret
+**/.npmrc
+**/.pypirc
+
+# ── IDE ──
+.vscode
+.idea
+*.swp
+*.swo
+
+# ── 工具 ──
+scripts/
+grafana/                    # observability compose 挂自己的卷
+prometheus/                 # 同上，可选 profile 用
+docker-compose.observability.yml
+docker-compose.yml
+.dockerignore
+README.md
+.trae/
+.trae-cn/
+
+# ── 系统临时 ──
+/tmp
+temp/

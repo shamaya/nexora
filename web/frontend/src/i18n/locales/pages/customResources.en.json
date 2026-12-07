@@ -1,0 +1,27 @@
+{
+	"customResources": {
+		"createMCP": "Custom MCP",
+		"editMCP": "Edit custom MCP",
+		"mcpDescription": "Saved to your library so every agent can use it directly.",
+		"createSkill": "Custom Skill",
+		"editSkill": "Edit custom Skill",
+		"skillDescription": "Write a SKILL.md or upload a skill folder; then add it from any agent.",
+		"customBadge": "Custom",
+		"name": "Name",
+		"skillDesc": "Description",
+		"skillContent": "SKILL.md",
+		"skillContentHint": "Paste a full SKILL.md; missing frontmatter is added automatically.",
+		"textMode": "Write SKILL.md",
+		"uploadMode": "Upload folder / ZIP",
+		"pickFolder": "Choose folder",
+		"pickZip": "Choose ZIP",
+		"pickFolderHint": "The folder must contain SKILL.md",
+		"fileCount": "{{count}} files",
+		"kindText": "Text",
+		"kindFiles": "Folder",
+		"nameRequired": "Name is required",
+		"markdownRequired": "SKILL.md content is required",
+		"filesRequired": "Choose a skill folder or ZIP",
+		"filesEditHint": "A folder skill keeps its folder name; delete and re-upload to replace its contents."
+	}
+}

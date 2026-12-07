@@ -1,0 +1,184 @@
+# Nexora / AgentScope Studio 完整部署：后端 + 前端 + 基础设施
+#
+# 一键起全栈：
+#   docker compose up -d --build
+#   打开：http://localhost  （前端 + Nginx 反代后端）
+#   后端直连：http://localhost:8000
+#
+# 数据持久化：
+#   pgdata              → PostgreSQL
+#   minio-data          → MinIO 对象存储
+#   studio-workspaces   → Agent 工作区
+#   studio-data         → qdrant 向量库、知识库 blobs、auth_secret
+#   data/redis (bind)   → Redis AOF
+#
+# 想把 Redis / PG / MinIO 单独跑在外部，只需覆盖 .env 里的地址，然后
+# 注释掉下面 infra 三个 service；backend 服务仍会自动起（不依赖 compose
+# 网络里的服务，只要地址可达即可）。
+
+name: agentscope-studio
+
+services:
+  # ─────── 基础设施 ───────
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-studio}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-studio}
+      POSTGRES_DB: ${POSTGRES_DB:-studio}
+      TZ: Asia/Shanghai
+    ports:
+      - "${POSTGRES_PORT:-15433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: ${REDIS_IMAGE:-redis:7}
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "${REDIS_PORT:-8379}:6379"
+    volumes:
+      - ./data/redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  minio:
+    image: ${MINIO_IMAGE:-minio/minio:latest}
+    restart: unless-stopped
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY:-studio}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY:-studio-secret}
+    ports:
+      - "${MINIO_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  neo4j:
+    image: neo4j:5.26.19
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-nexora123}
+      NEO4J_PLUGINS: '["apoc"]'
+      NEO4J_server_memory_pagecache_size: 512M
+      NEO4J_server_memory_heap_initial__size: 256M
+      NEO4J_server_memory_heap_max__size: 768M
+      TZ: Asia/Shanghai
+    ports:
+      - "${NEO4J_HTTP_PORT:-7474}:7474"
+      - "${NEO4J_BOLT_PORT:-7687}:7687"
+    volumes:
+      - neo4j-data:/data
+      - neo4j-logs:/logs
+    healthcheck:
+      test: ["CMD", "cypher-shell", "-u", "neo4j", "-p", "${NEO4J_PASSWORD:-nexora123}", "RETURN 1;"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  # （minio-init 已移除：bucket 由后端启动时自动创建，见 server/main.py 中
+  #  _ensure_s3_bucket()；不再依赖 minio/mc 镜像，后者在 Docker Hub 已下架）
+
+  # ─────── 后端（FastAPI + uvicorn + agentscope） ───────
+  backend:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    image: nexora-backend:latest
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      neo4j:
+        condition: service_healthy
+    environment:
+      # compose 内部服务名互联
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_DB: ${REDIS_DB:-0}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-studio}:${POSTGRES_PASSWORD:-studio}@postgres:5432/${POSTGRES_DB:-studio}
+      DB_POOL_SIZE: ${DB_POOL_SIZE:-10}
+      STUDIO_BLOB_STORE: ${STUDIO_BLOB_STORE:-s3}
+      S3_ENDPOINT_URL: http://minio:9000
+      S3_BUCKET: ${S3_BUCKET:-agentscope}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-studio}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-studio-secret}
+      S3_REGION: ${S3_REGION:-us-east-1}
+      S3_USE_SSL: ${S3_USE_SSL:-false}
+      # 知识图谱
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:-nexora123}
+      # 生产建议显式设；未设则首次启动在 /app/data/auth_secret 生成并持久化
+      STUDIO_AUTH_SECRET: ${STUDIO_AUTH_SECRET:-}
+      # 多鉴权：OIDC / LDAP / 外部标准 JWT。全部留空 = 仅本地口令登录。
+      STUDIO_OIDC_ISSUER: ${STUDIO_OIDC_ISSUER:-}
+      STUDIO_OIDC_CLIENT_ID: ${STUDIO_OIDC_CLIENT_ID:-}
+      STUDIO_OIDC_CLIENT_SECRET: ${STUDIO_OIDC_CLIENT_SECRET:-}
+      STUDIO_OIDC_SCOPES: ${STUDIO_OIDC_SCOPES:-openid profile email}
+      STUDIO_OIDC_REDIRECT_URI: ${STUDIO_OIDC_REDIRECT_URI:-}
+      STUDIO_OIDC_FRONTEND_REDIRECT: ${STUDIO_OIDC_FRONTEND_REDIRECT:-/oidc/callback}
+      STUDIO_LDAP_URL: ${STUDIO_LDAP_URL:-}
+      STUDIO_LDAP_BIND_TEMPLATE: ${STUDIO_LDAP_BIND_TEMPLATE:-}
+      STUDIO_JWT_SECRET: ${STUDIO_JWT_SECRET:-}
+      STUDIO_JWT_JWKS_URL: ${STUDIO_JWT_JWKS_URL:-}
+      STUDIO_JWT_ISSUER: ${STUDIO_JWT_ISSUER:-}
+      STUDIO_JWT_AUDIENCE: ${STUDIO_JWT_AUDIENCE:-}
+      STUDIO_JWT_CLAIM: ${STUDIO_JWT_CLAIM:-sub}
+      # 默认 CORS 只放行本 origin（Nginx 反代后前端同源，这里留空让后端放行）
+      STUDIO_CORS_ORIGINS: ${STUDIO_CORS_ORIGINS:-http://localhost,http://127.0.0.1}
+      STUDIO_MCP_UV_OFFLINE: ${STUDIO_MCP_UV_OFFLINE:-1}
+      TZ: Asia/Shanghai
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - studio-workspaces:/app/workspaces
+      - studio-data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/readyz"]
+      interval: 15s
+      timeout: 3s
+      start_period: 60s
+      retries: 10
+
+  # ─────── 前端（Nginx + 静态产物 + 反代后端） ───────
+  frontend:
+    build:
+      context: .
+      dockerfile: web/frontend/Dockerfile
+    image: nexora-frontend:latest
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-80}:80"
+
+volumes:
+  pgdata:
+  minio-data:
+  neo4j-data:
+  neo4j-logs:
+  studio-workspaces:
+  studio-data:

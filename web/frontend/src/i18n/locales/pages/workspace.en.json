@@ -1,0 +1,33 @@
+{
+	"workspacePage": {
+		"title": "Workspace Files",
+		"subtitle": "Browse files the agent produced in a session workspace, with inline text and image previews",
+		"selectAgent": "Select agent",
+		"selectSession": "Select session",
+		"refresh": "Refresh",
+		"up": "Up",
+		"download": "Download",
+		"root": "Workspace",
+		"loading": "Loading…",
+		"retry": "Retry",
+		"noAgents": "No agents yet",
+		"noAgentsHint": "Create an agent in chat, then come back to browse its files.",
+		"noSessions": "This agent has no sessions yet",
+		"noSessionsHint": "Once a session exists, files the agent produces will show up here.",
+		"emptyTitle": "The agent has not produced any files",
+		"emptyDescription": "Ask the agent to create files in chat and the workspace will show them here.",
+		"emptyDir": "This folder is empty",
+		"emptyDirHint": "Go up a level, or refresh to see the latest contents.",
+		"preview": "Preview",
+		"selectFile": "Select a file to preview",
+		"selectFileHint": "Click a file in the list on the left.",
+		"previewLoading": "Loading file…",
+		"previewFailed": "Failed to load file",
+		"dirFailed": "Failed to load folder",
+		"previewTooLarge": "The file is larger than 200KB; only the first 200KB is shown.",
+		"previewBinary": "This file type cannot be previewed",
+		"downloadHint": "Download the file to view its full contents.",
+		"updatedAt": "Updated {{time}}",
+		"downloadFailed": "Download failed: {{message}}"
+	}
+}

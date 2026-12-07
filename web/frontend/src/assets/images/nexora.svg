@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+	<defs>
+		<linearGradient id="nexora-mark" x1="10" y1="8" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+			<stop stop-color="#8B5CF6" />
+			<stop offset="0.55" stop-color="#6366F1" />
+			<stop offset="1" stop-color="#22D3EE" />
+		</linearGradient>
+	</defs>
+	<path
+		d="M32 5.5 54.5 18.75v26.5L32 58.5 9.5 45.25v-26.5z"
+		stroke="url(#nexora-mark)"
+		stroke-width="4.5"
+		stroke-linejoin="round"
+	/>
+	<path
+		d="M32 32V17M32 32 20.7 39.5M32 32l11.3 7.5"
+		stroke="url(#nexora-mark)"
+		stroke-width="4"
+		stroke-linecap="round"
+	/>
+	<circle cx="32" cy="32" r="7.5" fill="url(#nexora-mark)" />
+</svg>

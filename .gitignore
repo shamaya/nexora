@@ -1,0 +1,51 @@
+# ── 环境与凭证 ──────────────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+data/auth_secret
+**/.npmrc
+**/.pypirc
+
+# ── 运行时数据（本地/容器生成，不入库）──────────────────────────────────────
+/data/
+/workspaces/
+*.db
+*.sqlite
+*.sqlite3
+dump.rdb
+
+# ── 日志 / 临时 / 归档 ──────────────────────────────────────────────────────
+*.log
+*.tar
+*.zip
+tmp_*
+temp/
+/.tmp/
+
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# ── 前端 ────────────────────────────────────────────────────────────────────
+node_modules/
+.pnpm-store/
+dist/
+build/
+out/
+.eslintcache
+*.tsbuildinfo
+
+# ── 本地工具 / IDE / 系统 ───────────────────────────────────────────────────
+.trae/
+.trae-cn/
+.screenshots/
+.trae-html-share-packages/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

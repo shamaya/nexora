@@ -1,0 +1,156 @@
+{
+	"settingsPage": {
+		"title": "System settings",
+		"subtitle": "Configure model prices and budget limits, and review platform details.",
+		"loading": "Loading…",
+		"loadError": "Request failed: {{message}}",
+		"tabs": {
+			"prices": "Model prices",
+			"budgets": "Budgets",
+			"rateLimit": "API rate limit",
+			"auth": "Sign-in & auth",
+			"memory": "Long-term memory",
+			"about": "About"
+		},
+		"rateLimit": {
+			"description": "Throttle external clients calling agents through the OpenAI-compatible endpoint (/v1). Thresholds are stored server-side and take effect immediately after saving.",
+			"perMinute": "Requests per minute",
+			"perMinuteHint": "Counted per API key; 0 disables the limit.",
+			"maxConcurrency": "Max concurrency",
+			"maxConcurrencyHint": "Maximum in-flight requests per API key.",
+			"invalid": "Enter valid integers: requests per minute ≥ 0 and max concurrency ≥ 1.",
+			"save": "Save settings",
+			"saving": "Saving…",
+			"saved": "Saved"
+		},
+		"auth": {
+				"description": "Configure enterprise single sign-on here. Changes take effect immediately without a restart; database values override environment variables. Secrets are stored encrypted and only shown as \"set\" after saving.",
+				"enable": "Enable",
+				"enabled": "Enabled",
+				"disabled": "Disabled",
+				"save": "Save",
+				"saving": "Saving…",
+				"saved": "Saved",
+				"test": "Test connection",
+				"testHint": "Tests the saved configuration; save changes before testing.",
+				"secretSet": "Set",
+				"secretKeep": "Leave blank to keep unchanged",
+				"secretEmpty": "Not set",
+				"secretClear": "Clear the saved value",
+				"source": {
+					"db": "Database config",
+					"env": "Environment"
+				},
+				"oidc": {
+					"title": "OIDC single sign-on",
+					"description": "Standard OpenID Connect; an SSO button appears on the sign-in page.",
+					"fields": {
+						"issuer": "Issuer",
+						"client_id": "Client ID",
+						"client_secret": "Client secret",
+						"scopes": "Scopes",
+						"redirect_uri": "Redirect URI",
+						"frontend_redirect": "Post-login redirect"
+					}
+				},
+				"ldap": {
+					"title": "LDAP / AD",
+					"description": "Validate domain credentials by binding; local accounts are provisioned on first login.",
+					"fields": {
+						"url": "Server URL",
+						"base_dn": "Base DN",
+						"bind_template": "Bind DN template",
+						"bind_password": "Bind password",
+						"timeout": "Timeout (s)"
+					}
+				},
+				"jwt": {
+					"title": "External standard JWT",
+					"description": "Accept HS256 / RS256 tokens issued by an external system.",
+					"fields": {
+						"jwks_url": "JWKS URL",
+						"secret": "HS256 secret",
+						"issuer": "Issuer",
+						"audience": "Audience",
+						"claim": "Username claim"
+					}
+				}
+			},
+			"memory": {
+			"description": "Entries saved here are sent to the model as a prompt prefix before each chat, so it remembers your preferences and background across sessions. Only applies to your own account.",
+			"placeholder": "e.g. I work on the frontend and prefer TypeScript + React",
+			"add": "Add memory",
+			"empty": "No memories yet.",
+			"agentOnly": "Agent-specific",
+			"allAgents": "All agents",
+			"counter": "{{count}} / {{limit}} entries",
+			"edit": "Edit",
+			"save": "Save",
+			"cancel": "Cancel"
+		},
+		"roles": {
+			"owner": "Owner",
+			"admin": "Admin",
+			"developer": "Developer",
+			"viewer": "Viewer"
+		},
+		"prices": {
+			"description": "USD price per million tokens, used for cost estimates in usage statistics after saving.",
+			"model": "Model",
+			"modelPlaceholder": "e.g. gpt-4o",
+			"input": "Input $/M",
+			"output": "Output $/M",
+			"cacheRead": "Cache read $/M",
+			"cacheWrite": "Cache write $/M",
+			"actions": "Actions",
+			"addRow": "Add model",
+			"removeRow": "Remove row",
+			"save": "Save",
+			"saving": "Saving…",
+			"saved": "Saved",
+			"emptyTitle": "No model prices yet",
+			"emptyDescription": "Add a row of model pricing and save it for cost estimates."
+		},
+		"budgets": {
+			"description": "Set a monthly USD limit for the whole platform, an agent, or a user.",
+			"add": "Add budget",
+			"scope": "Scope",
+			"target": "Target",
+			"monthly": "Monthly USD",
+			"usage": "Spent / budget",
+			"exceeded": "Exceeded",
+			"hint": "Budgets reset monthly and include both UI chats and /v1 calls. Cost is computed from model prices, so configure prices first. Once a budget is reached, external /v1 calls are rejected (402).",
+			"actions": "Actions",
+			"edit": "Edit",
+			"delete": "Delete",
+			"emptyTitle": "No budgets yet",
+			"emptyDescription": "Add a budget to cap monthly spending.",
+			"scopes": {
+				"global": "Global",
+				"agent": "Agent",
+				"user": "User"
+			},
+			"dialogAddTitle": "Add budget",
+			"dialogEditTitle": "Edit budget",
+			"dialogDescription": "An existing budget for the same scope and target is updated in place.",
+			"scopeLabel": "Scope",
+			"targetLabel": "Target",
+			"targetPlaceholderGlobal": "*",
+			"targetPlaceholder": "Agent ID or user ID",
+			"monthlyLabel": "Monthly limit (USD)",
+			"save": "Save",
+			"saving": "Saving…",
+			"cancel": "Cancel",
+			"deleteTitle": "Delete budget",
+			"deleteDescription": "Delete this budget? This cannot be undone."
+		},
+		"about": {
+			"backendUrl": "Backend URL",
+			"platformPrefix": "Platform API prefix",
+			"currentUser": "Current user",
+			"currentRole": "Current role",
+			"unknown": "Unknown",
+			"note": "Platform extension endpoints are provided by the backend agent_platform and mounted under /platform."
+		}
+	}
+}
